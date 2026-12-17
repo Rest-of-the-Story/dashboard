@@ -5,6 +5,7 @@ import OverviewGreeting from '@/components/overview/OverviewGreeting.vue';
 import AttentionStrip from '@/components/overview/AttentionStrip.vue';
 import MonthToDate from '@/components/overview/MonthToDate.vue';
 import SiteHealth from '@/components/overview/SiteHealth.vue';
+import MaintenanceCard from '@/components/overview/MaintenanceCard.vue';
 import MonthlyReportWidget from '@/components/widgets/MonthlyReportWidget.vue';
 import TutorialsWidget from '@/components/widgets/TutorialsWidget.vue';
 import ContentEditorWidget from '@/components/widgets/ContentEditorWidget.vue';
@@ -18,6 +19,7 @@ import config from '@/config/dashboard';
  *   2. anything waiting on them (an unpaid invoice)
  *   3. how this month is going, live
  *   4. how last month went, settled (the monthly report)
+ *   5. what was done on the site, and what's next (maintenance)
  *   …with the site's health alongside.
  *
  * Latest website messages join the side column once the site saves its form
@@ -47,6 +49,7 @@ onMounted(load);
         <div class="overview__main">
           <MonthToDate :month="month" :state="monthState" />
           <MonthlyReportWidget />
+          <MaintenanceCard />
         </div>
         <aside class="overview__side" aria-label="Site health">
           <SiteHealth :lighthouse="lighthouse" :loaded="healthLoaded" />

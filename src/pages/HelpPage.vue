@@ -76,6 +76,7 @@ const sections = [
               <li><strong>Anything waiting on you</strong>, such as an unpaid invoice. When nothing is, you'll see "All caught up".</li>
               <li><strong>This month so far</strong>: visits since the 1st, compared with the same days last month, with a bar for each day. Today's bar is lighter because the day isn't over.</li>
               <li><strong>Last month's report</strong>: the headline numbers and a few sentences on how the month went. "Full report" opens it.</li>
+              <li><strong>Website maintenance</strong>: what was done on your site most recently and what's coming up. "Earlier months" opens the history.</li>
               <li><strong>Site health</strong>: your homepage's scores in Google's speed and quality test, on a phone and on a computer.</li>
             </ul>
           </template>
