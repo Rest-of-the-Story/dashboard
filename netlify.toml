@@ -5,6 +5,20 @@
 [functions]
   directory = "netlify/functions"
 
+# Security headers. The CSP lists every outside host the browser talks to:
+#   Auth0 (sign-in token calls), cdn.sanity.io (logo + sale image).
+# Fonts are bundled (fontsource); Stripe, Sanity writes, Resend etc. run in functions.
+# Adding a new browser-side service? Add its host here or it will be blocked.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://cdn.sanity.io; font-src 'self' data:; connect-src 'self' https://rest-of-the-story.us.auth0.com; frame-src https://rest-of-the-story.us.auth0.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    Cross-Origin-Opener-Policy = "same-origin-allow-popups"
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
