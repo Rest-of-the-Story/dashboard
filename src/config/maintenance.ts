@@ -28,11 +28,13 @@ export interface MaintenanceLog {
 }
 
 const maintenance: MaintenanceLog = {
-  updated: '2026-12-17',
+  updated: '2026-12-21',
   months: [
     {
       month: '2026-12',
       done: [
+        { title: 'Consign page video fixed', detail: 'A security update I made in July was stopping the video from playing. It plays again now.' },
+        { title: 'Partners & Resources page connected', detail: 'Your new page now opens from the menu. The Studio will now remind you to fill in a page\'s web address (slug) before publishing.' },
         { title: 'Blog Assist tested', detail: 'I took a test post from idea to draft to live on the site, then removed it. It\'s ready for you to use.' },
         { title: 'Better previews when a post is shared', detail: 'Links to your blog posts now show that post\'s own title and photo on Facebook and in texts.' },
         { title: 'Post dates fill themselves in', detail: 'If you publish a blog post without a date, the current date is added for you.' },
